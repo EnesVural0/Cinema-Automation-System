@@ -1,0 +1,80 @@
+﻿@model List<ErzurumSinemaOtomasyon.Models.SeatVm>
+
+@{
+    ViewData["Title"] = "Koltuk Seçimi";
+}
+
+<h2 class="mb-4">🎟️ Koltuk Seçimi</h2>
+
+<div class="screen mb-3">PERDE</div>
+
+<div class="seat-container">
+    @foreach (var seat in Model)
+    {
+        if (seat.IsOccupied)
+        {
+            <button class="seat occupied" disabled>
+                @seat.SeatNumber
+            </button>
+        }
+        else
+        {
+            <a asp-controller="Ticket"
+               asp-action="Buy"
+               asp-route-sessionId="@ViewBag.SessionId"
+               asp-route-seatId="@seat.SeatId"
+               asp-route-returnUrl="@(Context.Request.Path + Context.Request.QueryString)"
+               class="seat available">
+                @seat.SeatNumber
+            </a>
+        }
+    }
+</div>
+
+<style>
+    .screen {
+        text-align: center;
+        background: #444;
+        color: #fff;
+        padding: 8px;
+        margin-bottom: 20px;
+        border-radius: 4px;
+        font-weight: bold;
+        letter-spacing: 2px;
+    }
+
+    .seat-container {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        max-width: 500px;
+    }
+
+    .seat {
+        width: 55px;
+        height: 55px;
+        border-radius: 8px;
+        border: none;
+        text-align: center;
+        line-height: 55px;
+        font-weight: bold;
+        text-decoration: none;
+        cursor: pointer;
+    }
+
+        .seat.available {
+            background-color: #28a745;
+            color: white;
+        }
+
+            .seat.available:hover {
+                background-color: #218838;
+                transform: scale(1.05);
+            }
+
+        .seat.occupied {
+            background-color: #dc3545;
+            color: white;
+            cursor: not-allowed;
+        }
+</style>

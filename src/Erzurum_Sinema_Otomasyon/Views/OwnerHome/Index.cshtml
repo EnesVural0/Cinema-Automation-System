@@ -1,0 +1,42 @@
+﻿@{
+    ViewData["Title"] = "Firma Sahibi Paneli";
+    var name = Context.Session.GetString("FullName");
+}
+
+<h2 class="mb-4">🏢 Firma Sahibi Paneli</h2>
+
+<div class="alert alert-info">
+    Hoş geldiniz <strong>@name</strong>
+</div>
+
+<div class="row">
+
+    <div class="col-md-6 mb-4">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <h5 class="card-title">🎟️ Salon Yönetimi</h5>
+                <p class="card-text">
+                    Sinemanıza ait salonları buradan ekleyebilirsiniz.
+                </p>
+                <a asp-controller="OwnerHall" asp-action="Add" class="btn btn-primary">
+                    Salon Ekle
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 mb-4">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <h5 class="card-title">🕒 Seans Yönetimi</h5>
+                <p class="card-text">
+                    Filmler için yeni seanslar oluşturabilirsiniz.
+                </p>
+                <a asp-controller="OwnerSession" asp-action="Add" class="btn btn-success">
+                    Seans Ekle
+                </a>
+            </div>
+        </div>
+    </div>
+
+</div>

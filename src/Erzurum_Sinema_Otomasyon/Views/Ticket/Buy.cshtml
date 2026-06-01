@@ -1,0 +1,35 @@
+﻿@{
+    ViewData["Title"] = "Bilet Satın Al";
+}
+
+<h2>Bilet Satın Al</h2>
+
+<p>Seans ID: <strong>@ViewBag.SessionId</strong></p>
+<p>Koltuk ID: <strong>@ViewBag.SeatId</strong></p>
+
+@if (ViewBag.Error != null)
+{
+    <p style="color:red">@ViewBag.Error</p>
+}
+
+<form method="post">
+    <input type="hidden" name="sessionId" value="@ViewBag.SessionId" />
+    <input type="hidden" name="seatId" value="@ViewBag.SeatId" />
+    <input type="hidden" name="returnUrl" value="@ViewBag.ReturnUrl" />
+
+    <label>
+        <input type="radio" name="ticketType" value="Student" checked />
+        Öğrenci
+    </label>
+    <br />
+    <label>
+        <input type="radio" name="ticketType" value="Full" />
+        Tam
+    </label>
+
+    <br /><br />
+    <button type="submit">Satın Al</button>
+</form>
+
+<br />
+<a href="@ViewBag.ReturnUrl">← Koltuklara Geri Dön</a>

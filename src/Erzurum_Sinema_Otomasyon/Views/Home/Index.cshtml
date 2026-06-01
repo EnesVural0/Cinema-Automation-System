@@ -1,0 +1,71 @@
+﻿@model List<ErzurumSinemaOtomasyon.Models.MovieSessionVm>
+
+@{
+    ViewData["Title"] = "Filmler & Seanslar";
+}
+
+<h2 class="mb-4">🎬 Vizyondaki Filmler</h2>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-warning">
+        Aktif seans bulunamadı.
+    </div>
+}
+else
+{
+    @foreach (var movieGroup in Model.GroupBy(x => x.MovieName))
+    {
+        <div class="card mb-4 shadow-sm">
+
+            <div class="card-header bg-dark text-white">
+                <h5 class="mb-0">@movieGroup.Key</h5>
+            </div>
+
+            <div class="card-body">
+
+                <table class="table table-hover align-middle">
+                    <thead>
+                        <tr>
+                            <th>Sinema</th>
+                            <th>Salon</th>
+                            <th>Tarih</th>
+                            <th>Saat</th>
+                            <th>Fiyatlar</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @foreach (var s in movieGroup)
+                        {
+                            <tr>
+                                <td>@s.CinemaName</td>
+                                <td>@s.HallName</td>
+                                <td>@s.SessionDate.ToString("dd.MM.yyyy")</td>
+                                <td>@s.SessionTime</td>
+                                <td>
+                                    <span class="badge bg-info text-dark">
+                                        Öğrenci: @s.PriceStudent ₺
+                                    </span>
+                                    <span class="badge bg-success">
+                                        Tam: @s.PriceFull ₺
+                                    </span>
+                                </td>
+                                <td class="text-end">
+                                    <a asp-controller="Session"
+                                       asp-action="Seats"
+                                       asp-route-sessionId="@s.SessionId"
+                                       class="btn btn-primary btn-sm">
+                                        🎟️ Koltuk Seç
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+
+            </div>
+        </div>
+    }
+}

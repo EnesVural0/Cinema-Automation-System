@@ -1,0 +1,55 @@
+﻿@model List<dynamic>
+
+@{
+    ViewData["Title"] = "Film Yönetimi";
+}
+
+<h2 class="mb-4">🎬 Film Yönetimi</h2>
+
+<div class="row">
+    @foreach (var movie in Model)
+    {
+        <div class="col-md-4 mb-4">
+            <div class="card shadow-sm h-100">
+
+                <div class="card-body">
+                    <h5 class="card-title">@movie.MovieName</h5>
+
+                    <p class="card-text text-muted">
+                        Süre: @movie.Duration dk
+                    </p>
+
+                    <p class="card-text">
+                        @movie.Description
+                    </p>
+
+                    @if (movie.IsActive)
+                    {
+                        <span class="badge bg-success">Aktif</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-secondary">Pasif</span>
+                    }
+                </div>
+
+                <div class="card-footer text-end">
+                    <a asp-action="Delete"
+                       asp-route-id="@movie.MovieId"
+                       class="btn btn-danger btn-sm"
+                       onclick="return confirm('Bu filmi silmek istediğinize emin misiniz?');">
+                        🗑️ Sil
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    }
+</div>
+
+<a asp-controller="AdminMovie"
+   asp-action="Add"
+   class="btn btn-primary">
+    Yeni Film Ekle
+</a>
+

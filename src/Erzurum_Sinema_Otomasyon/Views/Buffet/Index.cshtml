@@ -1,0 +1,89 @@
+﻿@model List<dynamic>
+
+@{
+    ViewData["Title"] = "Büfe";
+    var roleId = Context.Session.GetInt32("RoleId");
+}
+
+<h2 class="mb-4">🍿 Sinema Büfesi</h2>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-warning">
+        Bu sinemaya ait büfe ürünü bulunamadı.
+    </div>
+}
+else
+{
+    <form method="post" asp-action="Buy">
+        <div class="row">
+
+            @foreach (var p in Model)
+            {
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 shadow-sm">
+
+                        <div class="card-body">
+                            <h5 class="card-title">@p.ProductName</h5>
+
+                            <p class="card-text mb-1">
+                                <strong>Fiyat:</strong> @p.Price ₺
+                            </p>
+
+                            <p class="card-text">
+                                <strong>Stok:</strong>
+                                @if (p.Stock <= 0)
+                                {
+                                    <span class="text-danger">Tükendi</span>
+                                }
+                                else if (p.Stock < 5)
+                                {
+                                    <span class="text-warning">@p.Stock (Az kaldı)</span>
+                                }
+                                else
+                                {
+                                    <span class="text-success">@p.Stock</span>
+                                }
+                            </p>
+
+                            @* SADECE KULLANICI SATIN ALIR *@
+                            @if (roleId == 2)
+                            {
+                                <input type="number"
+                                       class="form-control mt-2"
+                                       name="quantities[@p.ProductId]"
+                                       min="0"
+                                       max="@p.Stock"
+                                       value="0"
+                                       @(p.Stock == 0 ? "disabled" : "") />
+                            }
+                        </div>
+
+                    </div>
+                </div>
+            }
+
+        </div>
+
+        @if (roleId == 2)
+        {
+            <div class="text-end mt-3">
+                <button type="submit" class="btn btn-success btn-lg">
+                    🛒 Satın Al
+                </button>
+            </div>
+        }
+        else
+        {
+            <div class="alert alert-info">
+                Admin ve firma sahipleri satın alma yapamaz.
+            </div>
+        }
+    </form>
+}
+
+<hr />
+
+<a asp-controller="Home" asp-action="Index" class="btn btn-outline-secondary">
+    ← Ana Sayfa
+</a>

@@ -1,0 +1,28 @@
+﻿<h2 class="mb-4">🎟️ Yeni Salon Ekle</h2>
+
+<form method="post">
+    <div class="mb-3">
+        <label class="form-label">Salon Adı</label>
+        <input name="HallName"
+               class="form-control"
+               required />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Koltuk Sayısı</label>
+        <input name="SeatCount"
+               type="number"
+               class="form-control"
+               min="1"
+               required />
+    </div>
+
+    <button type="submit" class="btn btn-primary">
+        Kaydet
+    </button>
+
+    <a asp-action="Index"
+       class="btn btn-secondary">
+        İptal
+    </a>
+</form>
